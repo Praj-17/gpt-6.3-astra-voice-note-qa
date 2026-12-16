@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Note Q&amp;A · GPT-6.3 Astra</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Voice Note Q&amp;A</h1>
+      <p class="sub">Talk to GPT-6.3 Astra. No separate transcription step, one API call.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Your voice note</h2>
+      <div class="row">
+        <button id="recordBtn" class="primary">● Record</button>
+        <span id="timer" class="muted">0:00</span>
+        <span class="muted">or</span>
+        <label class="file">
+          <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg" />
+          Upload a file
+        </label>
+      </div>
+      <audio id="player" controls hidden></audio>
+      <p id="fileName" class="muted"></p>
+
+      <label for="question">Optional typed question about the note</label>
+      <input id="question" type="text" placeholder="e.g. Summarise this in two lines" />
+
+      <button id="askBtn" class="primary" disabled>Ask Astra</button>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <h2>2. What Astra heard</h2>
+      <p id="transcript" class="transcript"></p>
+      <p id="language" class="muted"></p>
+      <h2>3. Answer</h2>
+      <div id="answer" class="answer"></div>
+
+      <div id="thread"></div>
+
+      <label for="followUp">Ask a follow-up about the same note</label>
+      <div class="row">
+        <input id="followUp" type="text" placeholder="e.g. And what if it rains?" />
+        <button id="followBtn">Send</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Voice Note Q&amp;A architecture: browser to FastAPI to OpenAI Responses API with GPT-6.3 Astra</title>
+  <rect width="920" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="70" width="220" height="150" rx="14" fill="#eef2ff" stroke="#7c9cff" stroke-width="2"/>
+  <text x="130" y="105" text-anchor="middle" font-size="18" font-weight="600" fill="#1a202c">Browser</text>
+  <text x="130" y="135" text-anchor="middle" font-size="14" fill="#4a5568">Record with MediaRecorder</text>
+  <text x="130" y="157" text-anchor="middle" font-size="14" fill="#4a5568">or upload wav, mp3, m4a,</text>
+  <text x="130" y="179" text-anchor="middle" font-size="14" fill="#4a5568">webm, ogg</text>
+
+  <rect x="350" y="70" width="220" height="150" rx="14" fill="#f0fff4" stroke="#38a169" stroke-width="2"/>
+  <text x="460" y="105" text-anchor="middle" font-size="18" font-weight="600" fill="#1a202c">FastAPI</text>
+  <text x="460" y="135" text-anchor="middle" font-size="14" fill="#4a5568">POST /api/ask</text>
+  <text x="460" y="157" text-anchor="middle" font-size="14" fill="#4a5568">POST /api/follow-up</text>
+  <text x="460" y="179" text-anchor="middle" font-size="14" fill="#4a5568">base64 data URL or Files API</text>
+
+  <rect x="680" y="70" width="220" height="150" rx="14" fill="#fffaf0" stroke="#dd6b20" stroke-width="2"/>
+  <text x="790" y="105" text-anchor="middle" font-size="18" font-weight="600" fill="#1a202c">Responses API</text>
+  <text x="790" y="135" text-anchor="middle" font-size="14" fill="#4a5568">model: gpt-6.3-astra</text>
+  <text x="790" y="157" text-anchor="middle" font-size="14" fill="#4a5568">input_audio + input_text</text>
+  <text x="790" y="179" text-anchor="middle" font-size="14" fill="#4a5568">JSON schema output</text>
+
+  <line x1="242" y1="125" x2="346" y2="125" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="294" y="115" text-anchor="middle" font-size="12" fill="#4a5568">audio</text>
+  <line x1="572" y1="125" x2="676" y2="125" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="624" y="115" text-anchor="middle" font-size="12" fill="#4a5568">one call</text>
+
+  <line x1="676" y1="170" x2="572" y2="170" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="624" y="190" text-anchor="middle" font-size="12" fill="#4a5568">transcript, answer</text>
+  <line x1="346" y1="170" x2="242" y2="170" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="294" y="190" text-anchor="middle" font-size="12" fill="#4a5568">response_id</text>
+
+  <text x="460" y="262" text-anchor="middle" font-size="14" fill="#4a5568">Follow-ups pass previous_response_id, so the audio stays in context without being sent again.</text>
+</svg>
