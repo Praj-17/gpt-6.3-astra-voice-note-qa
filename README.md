@@ -6,6 +6,8 @@ Record a voice note in your browser (or upload one), and GPT-6.3 Astra listens t
 
 You can then ask typed follow-ups about the same note. The app passes `previous_response_id`, so the audio stays in context and is not uploaded again.
 
+**Blog post:** I Built a Voice Note Q&A App with GPT-6.3 Astra, FastAPI and the OpenAI Responses API (pending review on Towards AI)
+
 ![Architecture: browser to FastAPI to the Responses API](docs/architecture.svg)
 
 <!-- Screenshot placeholder: add docs/screenshot.png of the app after a real run -->
@@ -63,6 +65,10 @@ samples/          # a short sample voice note
 tests/            # offline tests with a fake OpenAI client
 ```
 
+## Live demo results
+
+A real run on the sample voice note transcribed it word for word and answered in 6.7 seconds. The full output, including a follow-up, is in [docs/demo-run.md](docs/demo-run.md).
+
 ## Run it locally
 
 You need Python 3.10 or newer and an OpenAI API key.
@@ -108,6 +114,10 @@ To add the secret: repo **Settings**, then **Secrets and variables**, then **Act
 ## Cost
 
 GPT-6.3 Astra is priced per million tokens ($8 input, $40 output at launch, per OpenAI's announcement). A short voice note and reply is a small request, but keep an eye on usage if you leave the demo running on every push.
+
+## Questions
+
+Want to talk through this project? Book a slot on [Topmate](https://topmate.io/prajwal_waykos).
 
 ## License
 
