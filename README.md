@@ -6,7 +6,7 @@ Record a voice note in your browser (or upload one), and GPT-6.3 Astra listens t
 
 You can then ask typed follow-ups about the same note. The app passes `previous_response_id`, so the audio stays in context and is not uploaded again.
 
-**Blog post:** [I Built a Voice Note Q&A App with GPT-6.3 Astra, FastAPI and the OpenAI Responses API](https://medium.com/p/e9a81fad52c0) (Medium draft, pending Towards AI review)
+**Blog post:** [I Built a Voice Note Q&A App with GPT-6.3 Astra, FastAPI and the OpenAI Responses API](https://medium.com/towards-artificial-intelligence/i-built-a-voice-note-q-a-app-with-gpt-6-3-astra-fastapi-and-the-openai-responses-api-e9a81fad52c0) on Towards AI
 
 ![Architecture: browser to FastAPI to the Responses API](docs/architecture.svg)
 
